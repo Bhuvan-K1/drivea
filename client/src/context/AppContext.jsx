@@ -79,7 +79,7 @@ export const AppProvider = ({ children }) => {
         }
     }
 
-    const fetchDriveContent = useCallback(() => {
+    const fetchDriveContent = useCallback(
         async (folderId = currentFolderId, search = searchQuery, sort = sortBy) => {
             if (!user) return;
             setIsDriveLoading(true)
@@ -95,16 +95,19 @@ export const AppProvider = ({ children }) => {
                 setFiles(fileRes.data.files);
             } catch (error) {
                 toast.error("Error loading drive contents");
-            } finally{
+            } finally {
                 setIsDriveLoading(false)
             }
-        }
-    }, [user, currentFolderId, searchQuery, sortBy])
+
+        }, [user, currentFolderId, searchQuery, sortBy]
+    )
 
     const value = {
         user, setUser, login, register, logout,
         isLoading, isAuthenticated: !!user,
-        isUploading, setIsUploading, uploadProgress,
+        isUploading, 
+        setIsUploading, 
+        uploadProgress,
         setUploadProgress,
         refreshUser,
         currentFolderId,

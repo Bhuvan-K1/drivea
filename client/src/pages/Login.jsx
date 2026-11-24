@@ -1,8 +1,8 @@
 import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom';
 import { User as UserIcon, Mail as MailIcon, Lock as LockIcon } from 'lucide-react';
-import { Input } from '../components/ui/ui/Input';
-import { Button } from '../components/ui/ui/Button';
+import { Input } from '../components/ui/Input';
+import { Button } from '../components/ui/Button';
 import { useApp } from '../context/AppContext';
 
 const Login = ({ mode = "login" }) => {

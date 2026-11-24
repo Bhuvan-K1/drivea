@@ -8,7 +8,8 @@ export function ItemDropdown({ item, onPreview, onShare, onRename, onMove, onDel
                 trigger={
                     <button
                         type="button"
-                        className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 opacity-0 group-hover:opacity-100 transition-opacity"
+                        aria-label={`More options for ${item.name}`}
+                        className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity"
                     >
                         <MoreVerticalIcon className="size-4" />
                     </button>
