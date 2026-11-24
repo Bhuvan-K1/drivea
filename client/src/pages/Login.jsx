@@ -1,15 +1,15 @@
 import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom';
 import { User as UserIcon, Mail as MailIcon, Lock as LockIcon } from 'lucide-react';
-import { Input } from '../components/ui/Input';
-import { Button } from '../components/ui/Button';
+import { Input } from '../components/ui/ui/Input';
+import { Button } from '../components/ui/ui/Button';
 import { useApp } from '../context/AppContext';
 
 const Login = ({ mode = "login" }) => {
 
   const isRegister = mode === "register";
   const navigate = useNavigate();
-  const {login, register} = useApp();
+  const { login, register } = useApp();
 
   const [form, setForm] = useState({ name: "", email: "", password: "" })
   const [isLoading, setIsLoading] = useState(false);
@@ -21,7 +21,7 @@ const Login = ({ mode = "login" }) => {
     setIsLoading(true);
     const ok = isRegister ? await register(form.name, form.email, form.password) : await login(form.email, form.password);
     setIsLoading(false);
-    if(ok) navigate("/");
+    if (ok) navigate("/");
   }
 
   return (
