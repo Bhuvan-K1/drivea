@@ -36,9 +36,8 @@ export const registerUser = async (req, res) => {
             return res.status(400).json({ error: "User with this email already exists." })
         }
 
-        const salt = await bcrypt.getSalt(10)
-        const hashedPassword = await bcrypt.hash(password, salt)
 
+        const hashedPassword = await bcrypt.hash(password, 10);
         const storageLimit = Number(process.env.MAX_STORAGE_PER_USER || 1073741824);
 
         const [user] = await sql`INSERT INTO users (name, email, password, storage_limit)
@@ -112,7 +111,7 @@ export const getMe = async (req, res) => {
     try {
         // req.user is already loaded by protect middleware
         return res.status(200).json({ user: req.user })
-        
+
     } catch (error) {
         return res.status(500).json({ error: error.message })
     }

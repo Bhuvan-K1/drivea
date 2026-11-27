@@ -79,7 +79,7 @@ export const getFiles = async (req, res) => {
         const orderBy = SORT_MAP[sort] || SORT_MAP.name_asc;
 
         const targetFolder = folder_id ?? folder;
-        const targetFolderId = !targetFolder || !targetFolder === "null" || targetFolder === "root" ? null : targetFolder;
+        const targetFolderId = !targetFolder || targetFolder === "null" || targetFolder === "root" ? null : targetFolder;
         const isSearch = Boolean(search?.trim())
         const pattern = `%${search?.trim()}%`;
 
