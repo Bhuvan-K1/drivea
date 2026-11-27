@@ -93,7 +93,8 @@ export const AppProvider = ({ children }) => {
 
                 setFolders(folderRes.data.folders);
                 setFiles(fileRes.data.files);
-            } catch (error) {
+                setBreadcrumbs(detailRes?.data?.breadcrumbs || ROOT_BREADCRUMB)
+            } catch {
                 toast.error("Error loading drive contents");
             } finally {
                 setIsDriveLoading(false)
@@ -105,8 +106,8 @@ export const AppProvider = ({ children }) => {
     const value = {
         user, setUser, login, register, logout,
         isLoading, isAuthenticated: !!user,
-        isUploading, 
-        setIsUploading, 
+        isUploading,
+        setIsUploading,
         uploadProgress,
         setUploadProgress,
         refreshUser,
