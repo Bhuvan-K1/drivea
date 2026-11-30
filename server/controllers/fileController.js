@@ -191,7 +191,7 @@ export const moveFile = async (req, res) => {
             return res.status(404).json({ error: "File not found." });
         }
 
-        return res.status(500).json({ file });
+        return res.status(200).json({ file });
 
     } catch (error) {
         return res.status(500).json({ error: error.message });
