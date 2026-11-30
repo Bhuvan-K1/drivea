@@ -25,9 +25,9 @@ const MoveModal = ({ item, isOpen, onClose }) => {
         if(!item) return;
 
         setIsMoving(true)
-        await moveItem(item, selectedFolderId)
+        const moved = await moveItem(item, selectedFolderId)
         setIsMoving(false)
-        onClose()
+        if (moved) onClose()
     }
 
 
@@ -47,7 +47,7 @@ const MoveModal = ({ item, isOpen, onClose }) => {
 
                     {/* Subfolders List */}
                     {availableFolders.map((folder) => (
-                        <button onClick={() => setSelectedFolderId(folder.id)} type='button' className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition ${selectedFolderId === folder.id
+                        <button key={folder.id} onClick={() => setSelectedFolderId(folder.id)} type='button' className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition ${selectedFolderId === folder.id
                             ? "bg-orange-50 text-orange-700 border border-orange-200 font-semibold"
                             : "text-slate-700 hover:bg-slate-100"
                             }`}>
