@@ -36,10 +36,25 @@ app.use((err, _req, res, _next) => {
 
 const port = process.env.PORT || 3000;
 
-// Initialize DB connection then start server
-initDB().then(() => {
-    app.listen(port, () => {
-        console.log(`Server running at http://localhost:${port}`)
+let dbInitPromise;
+
+function initializeDB() {
+    dbInitPromise ??= initDB()
+    return dbInitPromise
+}
+
+// Vercel runs this function for each request.
+export default async function handler(req, res) {
+    await initializeDB()
+    return app(req, res)
+}
+
+if (!process.env.VERCEL) {
+    // Local development uses a normal Node.js server.
+    initializeDB().then(() => {
+        app.listen(port, () => {
+            console.log(`Server running at http://localhost:${port}`)
+        })
     })
-})
+}
 
