@@ -11,9 +11,8 @@ import shareRouter from "./routes/shareRoutes.js";
 
 const app = express()
 
-// CORS configuration
-const allowedOrigins = process.env.ORIGINS.split(",");
-app.use(cors({ origin: allowedOrigins, credentials: true }))
+// Allow requests from any frontend
+app.use(cors({ origin: true, credentials: true }))
 
 // Middlewares
 app.use(cookieParser())
